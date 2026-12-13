@@ -1,6 +1,10 @@
+package source;
+
+import models.TrackMetadata;
+
 import java.nio.file.Path;
 
-public class FilanameMetadataReader implements  MetadataReader{
+public class FilanameMetadataReader implements MetadataReader {
 
     private final String SEPARATOR = " - ";
     public TrackMetadata readMetadata(Path file){

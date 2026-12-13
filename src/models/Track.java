@@ -1,7 +1,8 @@
-import java.nio.file.Path;
+package models;
+
 import java.util.Objects;
 
-public class Track {
+public class Track implements  ViewElement{
     private final String id;
     private final String title;
     private final String artist;
@@ -10,12 +11,14 @@ public class Track {
 
     // Stores the song duration in microseconds
     private final long duration;
+    private final String time;
 
     public Track(String id, String title, String artist, long duration){
         this.id = id;
         this.title = title;
         this.artist = artist;
         this.duration = duration;
+        time = formatTime(duration);
     }
 
     public String getId(){
@@ -51,4 +54,21 @@ public class Track {
         return artist + " - " + title + " (" + Long.toString(duration) + ")";
     }
 
+    private String formatTime(long micros) {
+        if (micros < 0) {
+            return "--:--:--";
+        }
+        long totalSeconds = micros / 1_000_000;
+        long hours = totalSeconds / 3600;
+        long minutes = (totalSeconds % 3600) / 60;
+        long seconds = totalSeconds % 60;
+        if (hours > 0) {
+            return String.format("%d:%02d:%02d", hours, minutes, seconds);
+        }
+        return String.format("%d:%02d", minutes, seconds);
+    }
+
+    public String getTime() {
+        return time;
+    }
 }

@@ -1,4 +1,8 @@
+package controller;
+
 import audio.AudioPlayer;
+import models.Track;
+
 import java.util.List;
 
 public interface ControllerListener {

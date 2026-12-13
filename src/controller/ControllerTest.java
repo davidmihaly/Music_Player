@@ -1,10 +1,13 @@
+package controller;
+
 import audio.AudioPlayer;
+import models.Track;
+import source.LocalMusicSource;
+import source.MusicSource;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -58,6 +61,8 @@ public class ControllerTest {
          controller.setMusicSource(source);
 
         play(0);
+        sleep(10000);
+        next();
         sleep(2000000);
 
     }

@@ -1,13 +1,16 @@
+package controller;
+
 import audio.AudioPlayer;
 import audio.PlayerListener;
+import models.PlaybackQueue;
+import models.Track;
+import source.MusicSource;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.http.WebSocket;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Queue;
 import java.util.concurrent.Executor;
 
 // Defines methods which control the music player
