@@ -1,3 +1,5 @@
+package models;
+
 public class TrackMetadata {
     private final String artist;
     private final String title;

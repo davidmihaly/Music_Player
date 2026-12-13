@@ -1,3 +1,9 @@
+package source;
+
+import models.Folder;
+import models.Track;
+import models.TrackMetadata;
+
 import javax.sound.sampled.AudioFileFormat;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
@@ -9,10 +15,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Stream;
 
-public class LocalMusicSource implements MusicSource{
+public class LocalMusicSource implements MusicSource {
 
     private final FilanameMetadataReader metadataReader;
     private final Path path;
@@ -24,13 +29,14 @@ public class LocalMusicSource implements MusicSource{
     public String getName(){
         return path.toString();
     }
+    public String getPath(){return path.toString();}
 
     public List<Track> loadTracks() throws IOException{
         if(!Files.isDirectory(path))
             throw new IOException("Folder dosn't exist");
 
         List <Track> tracks = new ArrayList<>();
-        try(Stream<Path> paths = Files.walk(path)){
+        try(Stream<Path> paths = Files.list(path)){
             List<Path> files = paths
                     .filter(Files::isRegularFile)
                     .filter(p -> p.getFileName().toString().toLowerCase().endsWith(".wav"))
@@ -47,6 +53,26 @@ public class LocalMusicSource implements MusicSource{
         }
         return tracks;
     }
+
+
+    public List<Folder> getFolders() throws IOException {
+        if(!Files.isDirectory(path))
+            throw new IOException("Folder dosn't exist");
+
+        List <Folder> folders = new ArrayList<>();
+        try (Stream<Path> paths = Files.list(path)) {
+            List<Path> dirs = paths
+                    .filter(Files::isDirectory)
+                    .sorted()
+                    .toList();
+            for (Path dir : dirs) {
+                folders.add(new Folder(dir));
+            }
+        }
+
+        return folders;
+    }
+
 
     private Track createTrack(Path file) throws UnsupportedAudioFileException, IOException{
         // Try to get the audio file format, if unsupported throws UnsupportedAudioFileException
